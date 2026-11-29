@@ -1,2 +1,0 @@
-SOLO SUBÍ index.html - Ya tenés los PDFs en GitHub, no los subas de nuevo.
-Este index.html cambia el texto del menú de "Pronto vendrán" a "Ya disponible en ruso e inglés".
