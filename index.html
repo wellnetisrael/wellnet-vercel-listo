@@ -1780,5 +1780,55 @@ Error generating stack: `+l.message+`
 </script>
   <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
+
+<script>
+(function(){
+  var covers = [
+    {src:"Tapa-Kit1-HEBREO.jpg", label:"Hebreo - מסע השוטה"},
+    {src:"Tapa-Kit1-ESPANOL.jpg", label:"Español - Diario del Loco"},
+    {src:"Tapa-Kit1-RUSO.jpg", label:"Ruso - Путешествие Шута - 79 pág."},
+    {src:"Tapa-Kit1-INGLES.jpg", label:"Inglés - The Fool's Journey - 71 pág."}
+  ];
+  function fixKit1(){
+    var imgs = document.querySelectorAll('img');
+    imgs.forEach(function(img){
+      var alt = (img.alt||"");
+      if(alt.indexOf("Viaje del Loco")!==-1 || alt.indexOf("מסע השוטה")!==-1){
+        if(img.dataset.kit1Fixed) return;
+        img.dataset.kit1Fixed="1";
+        var figure = img.closest("figure") || img.parentNode;
+        var grid = document.createElement("div");
+        grid.style.display="grid";
+        grid.style.gridTemplateColumns="repeat(4, 1fr)";
+        grid.style.gap="10px";
+        grid.style.marginTop="12px";
+        covers.forEach(function(c){
+          var wrap=document.createElement("div");
+          wrap.style.textAlign="center";
+          var im=document.createElement("img");
+          im.src=c.src; im.alt=c.label;
+          im.style.width="100%"; im.style.height="auto"; im.style.borderRadius="12px"; im.style.display="block";
+          im.style.boxShadow="0 4px 14px rgba(0,0,0,0.12)";
+          var cap=document.createElement("div");
+          cap.textContent=c.label;
+          cap.style.fontSize="12px"; cap.style.fontWeight="700"; cap.style.marginTop="6px"; cap.style.color="#5A3E1B";
+          wrap.appendChild(im); wrap.appendChild(cap);
+          grid.appendChild(wrap);
+        });
+        // Replace figure content with grid, keep figure wrapper
+        figure.innerHTML="";
+        figure.appendChild(grid);
+        // Hide any duplicate caption that React adds below? Keep it.
+      }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", fixKit1);
+  // React re-renders on language switch, so watch for changes
+  var obs = new MutationObserver(function(){ fixKit1(); });
+  obs.observe(document.documentElement, {childList:true, subtree:true});
+  setTimeout(fixKit1, 800);
+  setTimeout(fixKit1, 2000);
+})();
+</script>
 </body>
 </html>
