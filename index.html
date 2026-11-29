@@ -1781,53 +1781,40 @@ Error generating stack: `+l.message+`
   <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 
+
+
 <script>
 (function(){
+  if(window.__kit1Fixed) return; window.__kit1Fixed = true;
   var covers = [
-    {src:"Tapa-Kit1-HEBREO.jpg", label:"Hebreo - מסע השוטה"},
-    {src:"Tapa-Kit1-ESPANOL.jpg", label:"Español - Diario del Loco"},
-    {src:"Tapa-Kit1-RUSO.jpg", label:"Ruso - Путешествие Шута - 79 pág."},
-    {src:"Tapa-Kit1-INGLES.jpg", label:"Inglés - The Fool's Journey - 71 pág."}
+    {src:"Tapa-Kit1-HEBREO.jpg", label:"Hebreo"},
+    {src:"Tapa-Kit1-ESPANOL.jpg", label:"Español"},
+    {src:"Tapa-Kit1-RUSO.jpg", label:"Ruso - 79 pag."},
+    {src:"Tapa-Kit1-INGLES.jpg", label:"Inglés - 71 pag."}
   ];
   function fixKit1(){
     var imgs = document.querySelectorAll('img');
-    imgs.forEach(function(img){
-      var alt = (img.alt||"");
-      if(alt.indexOf("Viaje del Loco")!==-1 || alt.indexOf("מסע השוטה")!==-1){
-        if(img.dataset.kit1Fixed) return;
+    for(var i=0;i<imgs.length;i++){
+      var img = imgs[i]; var alt = img.alt||"";
+      if((alt.indexOf("Viaje del Loco")!==-1 || alt.indexOf("מסע")!==-1) && !img.dataset.kit1Fixed){
         img.dataset.kit1Fixed="1";
         var figure = img.closest("figure") || img.parentNode;
         var grid = document.createElement("div");
-        grid.style.display="grid";
-        grid.style.gridTemplateColumns="repeat(4, 1fr)";
-        grid.style.gap="10px";
-        grid.style.marginTop="12px";
+        grid.style.display="grid"; grid.style.gridTemplateColumns="repeat(4, 1fr)"; grid.style.gap="10px"; grid.style.marginTop="12px";
         covers.forEach(function(c){
-          var wrap=document.createElement("div");
-          wrap.style.textAlign="center";
-          var im=document.createElement("img");
-          im.src=c.src; im.alt=c.label;
+          var wrap=document.createElement("div"); wrap.style.textAlign="center";
+          var im=document.createElement("img"); im.src=c.src; im.alt=c.label;
           im.style.width="100%"; im.style.height="auto"; im.style.borderRadius="12px"; im.style.display="block";
-          im.style.boxShadow="0 4px 14px rgba(0,0,0,0.12)";
-          var cap=document.createElement("div");
-          cap.textContent=c.label;
+          var cap=document.createElement("div"); cap.textContent=c.label;
           cap.style.fontSize="12px"; cap.style.fontWeight="700"; cap.style.marginTop="6px"; cap.style.color="#5A3E1B";
-          wrap.appendChild(im); wrap.appendChild(cap);
-          grid.appendChild(wrap);
+          wrap.appendChild(im); wrap.appendChild(cap); grid.appendChild(wrap);
         });
-        // Replace figure content with grid, keep figure wrapper
-        figure.innerHTML="";
-        figure.appendChild(grid);
-        // Hide any duplicate caption that React adds below? Keep it.
+        figure.innerHTML=""; figure.appendChild(grid); break;
       }
-    });
+    }
   }
-  document.addEventListener("DOMContentLoaded", fixKit1);
-  // React re-renders on language switch, so watch for changes
-  var obs = new MutationObserver(function(){ fixKit1(); });
-  obs.observe(document.documentElement, {childList:true, subtree:true});
-  setTimeout(fixKit1, 800);
-  setTimeout(fixKit1, 2000);
+  window.addEventListener("load", function(){ setTimeout(fixKit1, 600); });
+  setTimeout(fixKit1, 1200);
 })();
 </script>
 </body>
