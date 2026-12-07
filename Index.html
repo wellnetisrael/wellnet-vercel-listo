@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellnet Israel - Crecimiento personal</title>
+<meta name="description" content="Wellnet Israel - Crecimiento personal, cuadernillos y diario de experiencias. No compres, rescata.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f0e3;color:#4a3423;font-family:Georgia,serif;text-align:center;padding:24px 16px 60px}
+.wrap{max-width:760px;margin:0 auto}
+.logo{font-size:52px;letter-spacing:2px;color:#6b4a2f;margin-top:18px}
+.sub{font-size:18px;color:#8a6a4d;margin:6px 0 22px}
+.card{background:#fffaf0;border:1px solid #e6d5b8;border-radius:22px;padding:28px 22px;box-shadow:0 8px 30px rgba(107,74,47,.10)}
+.langs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.langs button{border:1px solid #c9a87a;background:#fff;color:#6b4a2f;padding:10px 16px;border-radius:999px;cursor:pointer;font-size:15px}
+.langs button.active{background:#6b4a2f;color:#fff}
+h1{font-size:30px;margin:14px 0 8px}
+p{line-height:1.7;font-size:17px}
+.enter{display:inline-block;margin-top:22px;background:#6b4a2f;color:#fff;text-decoration:none;padding:15px 34px;border-radius:999px;font-size:18px}
+.section{margin-top:26px;text-align:left;background:#fffaf0;border:1px solid #e6d5b8;border-radius:22px;padding:22px}
+.section h2{font-size:22px;margin-bottom:8px}
+a{color:#6b4a2f}
+.btn{display:inline-block;margin-top:12px;background:#25D366;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold}
+small{color:#8a6a4d}
+.dogs{font-size:34px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="logo">Wellnet Israel</div>
+<div class="sub">Crecimiento personal &bull; No compres, rescata</div>
+<div class="card">
+<div class="dogs">&#128062; &#128062; &#128062;</div>
+<div class="langs">
+<button class="active" onclick="setLang('es',this)">Espa&ntilde;ol</button>
+<button onclick="setLang('he',this)">עברית</button>
+<button onclick="setLang('ru',this)">Русский</button>
+<button onclick="setLang('en',this)">English</button>
+</div>
+<h1 id="title">Bienvenida a Wellnet</h1>
+<p id="text">Un espacio suave y cercano para crecer, respirar y volver a ti. Con cuadernillos, diario de experiencias y mucho amor por los perritos rescatados.</p>
+<a class="enter" href="#tienda" id="enter">ENTRAR &rarr;</a>
+<p style="margin-top:14px"><small id="note">Luly &bull; Pepito &bull; Chiquita, siempre en nuestro corazón</small></p>
+</div>
+
+<div class="section" id="tienda">
+<h2 id="t1">Tienda solidaria</h2>
+<p id="t2">El Viaje del Loco / Diario del Loco. El 10% se dona a refugios de perritos en Israel.</p>
+<p style="margin-top:12px"><b>Kit 1 - El Viaje del Loco</b><br>
+Español - Hebreo - Ruso (78 páginas) - Inglés (71 páginas)</p>
+<p style="margin-top:14px">Para comprar: escríbenos por WhatsApp con tu correo electrónico y el comprobante de pago por Bit.</p>
+<a class="btn" href="https://wa.me/972507996638" target="_blank" rel="noopener">WhatsApp 0507996638</a>
+</div>
+
+<div class="section">
+<h2>Archivos que ya están en tu GitHub</h2>
+<p>Estos archivos siguen en el repositorio y no se borraron:</p>
+<ul style="margin:12px 0 0 18px;line-height:1.8;text-align:left">
+<li>Diario-Experiencias-HEBREO.jpg</li>
+<li>Diario-del-Loco-Ingles-The-Fools-Journey-71-paginas.pdf</li>
+<li>Diario-del-Loco-Ruso-Puteshestvie-Shuta-79-paginas.pdf</li>
+</ul>
+<p style="margin-top:12px"><small>Si algún enlace no abre, es porque el nombre exacto del archivo en GitHub tiene guiones distintos. Dime y te lo ajusto.</small></p>
+</div>
+</div>
+<script>
+const T={
+es:{title:"Bienvenida a Wellnet",text:"Un espacio suave y cercano para crecer, respirar y volver a ti. Con cuadernillos, diario de experiencias y mucho amor por los perritos rescatados.",enter:"ENTRAR →",t1:"Tienda solidaria",t2:"El Viaje del Loco / Diario del Loco. El 10% se dona a refugios de perritos en Israel.",note:"Luly • Pepito • Chiquita, siempre en nuestro corazón"},
+he:{title:"ברוכה הבאה ל-Wellnet",text:"מרחב רך וקרוב לצמוח, לנשום ולחזור לעצמך. עם חוברות עבודה, יומן חוויות והרבה אהבה לכלבים שאומצו.",enter:"כניסה →",t1:"חנות סולידרית",t2:"מסע השוטה / יומן השוטה. 10% נתרם למקלטים לכלבים בישראל.",note:"לולי • פפיטו • צ'יקיטה, תמיד בלב שלנו"},
+ru:{title:"Добро пожаловать в Wellnet",text:"Тёплое и близкое пространство, чтобы расти, дышать и возвращаться к себе. Рабочие тетради, дневник впечатлений и большая любовь к спасённым собакам.",enter:"ВОЙТИ →",t1:"Солидарный магазин",t2:"Путешествие Шута / Дневник Шута. 10% перечисляется в приюты для собак в Израиле.",note:"Лулы • Пепито • Чикита, всегда в нашем сердце"},
+en:{title:"Welcome to Wellnet",text:"A soft, close space to grow, breathe and come back to yourself. With workbooks, experience journal and lots of love for rescued dogs.",enter:"ENTER →",t1:"Solidarity store",t2:"The Fool's Journey / Fool's Diary. 10% is donated to dog shelters in Israel.",note:"Luly • Pepito • Chiquita, always in our hearts"}
+};
+function setLang(l,btn){
+document.querySelectorAll('.langs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+const d=T[l];
+document.getElementById('title').textContent=d.title;
+document.getElementById('text').textContent=d.text;
+document.getElementById('enter').textContent=d.enter;
+document.getElementById('t1').textContent=d.t1;
+document.getElementById('t2').textContent=d.t2;
+document.getElementById('note').textContent=d.note;
+document.documentElement.lang=l;
+}
+</script>
+</body>
+</html>
